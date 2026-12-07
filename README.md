@@ -15,10 +15,9 @@ Componente individual de **Inteligência Artificial III** (ISTEC, Robótica e In
 ├── docs/               # Data Understanding, Sprints 0-2, Product Backlog, Documentacao_Codigo, diagramas do multiagente e gráficos
 ├── models/             # 7 modelos scikit-learn (.joblib), 1 MLP TensorFlow (.keras), scaler, models_manifest.json e llm_config.json
 ├── notebooks/          # Data_Understanding, Data_Preparation, Modeling, Evaluation, Deployment, Multiagent_System
-├── src/                # config, eda_creditcard, data_preparation, train_model, tune_model, evaluate_models, predict, api_server e agents/ (multiagente)
+├── src/                # config, eda_creditcard, data_preparation, train_model, tune_model, evaluate_models, predict, agents/ (multiagente)
 ├── tests/              # test_predict.py e test_agents.py
-├── skills/             # 4 skills dos agentes (SKILL.md)
-├── n8n/                # fluxo n8n (fraude_workflow.json)
+├── skills/             # 3 skills dos agentes (SKILL.md)
 ├── reports/            # relatórios gerados pelos agentes
 ├── run_system.py       # corre o sistema multiagente
 ├── main.py             # classifica 1 fraude e 1 transação legítima reais com todos os modelos
@@ -64,13 +63,13 @@ pytest tests/
 
 ## Sistema multiagente (LLM)
 
-Agentes: Classificador → Analista → Relator (LLM) → Notificador (Telegram), coordenados por um Orquestrador (`src/agents/`). Skills em `skills/`.
+Agentes: Classificador → Analista → Relator (LLM Hugging Face), orquestrados com CrewAI (Flow + Crew) em `src/agents/`. Skills em `skills/`.
 
-O relatório do Relator sai no terminal, em `reports/relatorio_<data>.md` e no Telegram (o Notificador envia também os alertas e o dashboard).
+O relatório do Relator sai no terminal e em `reports/relatorio_<data>.md`.
 
 ```bash
-python run_system.py --llm offline --cenario ataque        # sem LLM nem Telegram (modo simulação)
+python run_system.py --llm offline --cenario ataque        # sem LLM (modo offline)
 python run_system.py --llm transformers --cenario ataque   # LLM local Qwen2.5-0.5B em models/llm/ (não versionado)
 ```
 
-Variáveis de ambiente (o código lê `os.environ`; não há leitura de `.env`): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Sem token, as mensagens vão para `reports/telegram_outbox.jsonl`. Testes: `pytest tests/test_agents.py`.
+Testes: `pytest tests`.

@@ -47,7 +47,7 @@ class TemplateBackend(LLMBackend):
 
     def gerar(self, prompt, system=SYSTEM_PROMPT, max_new_tokens=350):
         try:
-            f = json.loads(prompt[prompt.index("{"):])
+            f = json.JSONDecoder().raw_decode(prompt[prompt.index('{"'):])[0]  # ignora texto depois do JSON
         except Exception:
             return "Sem dados suficientes para gerar o relatório."
         n, a = f["n_transacoes"], f["n_alertas"]

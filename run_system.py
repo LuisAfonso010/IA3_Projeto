@@ -21,8 +21,7 @@ def main():
     print("Skills carregadas:", ", ".join(orq.skills))
     for nome in (CENARIOS if args.cenario == "todos" else [args.cenario]):
         print("\n" + "#" * 70 + f"\nCENÁRIO: {nome}\n" + "#" * 70)
-        r = orq.processar_lote(cenario(nome), saida=tuple(args.saida.split(",")))
-    print("\nComando /dashboard ->\n" + orq.responder("/dashboard", r["factos"]))
+        orq.processar_lote(cenario(nome), saida=tuple(args.saida.split(",")))
 
 
 if __name__ == "__main__":
